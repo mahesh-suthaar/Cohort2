@@ -45,6 +45,8 @@ async function registerController(req, res) {
   });
 }
 
+
+
 async function loginController(req, res) {
   const { userInput, password } = req.body;
 

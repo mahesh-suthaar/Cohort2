@@ -15,7 +15,10 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: [true, "password is required"]
     },
-    bio:String,
+    bio:{
+        type: String,
+        default: ""
+    },
     profileImage: {
         type: String,
         default: "https://ik.imagekit.io/mahesh99/default-profile.jpg"
