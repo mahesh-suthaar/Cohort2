@@ -21,4 +21,6 @@ playground/
 03-backend/101-authentication-recorded/.env
 04-dsa
 03-backend/101-project-1/backend/node_modules
-03-backend/101-project-1/backend/.env.env
+03-backend/101-project-1/backend/.env
+03-backend/102-insta-clone/backend/node_modules
+03-backend/102-insta-clone/backend/.env
