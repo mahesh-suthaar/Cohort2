@@ -48,14 +48,14 @@ async function registerController(req, res) {
 
 
 async function loginController(req, res) {
-  const { userInput, password } = req.body;
+  const { emailOrUsername, password } = req.body;
 
-  // userInput = email OR username
+  // emailOrUsername = email OR username
 
   const user = await userModel.findOne({
     $or: [
-        { email: userInput }, 
-        { username: userInput }
+        { email: emailOrUsername }, 
+        { username: emailOrUsername }
     ],
   });
 

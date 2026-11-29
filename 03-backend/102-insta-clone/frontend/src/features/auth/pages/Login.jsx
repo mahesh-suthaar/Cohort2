@@ -1,39 +1,30 @@
 import React, { useState } from 'react'
-import '../style/form.scss'
-import { Link, useNavigate } from 'react-router'
-import axios from 'axios'
+import "../style/form.scss"
+import { Link } from 'react-router'
+import { useAuth } from '../hooks/useAuth'
+import { useNavigate } from 'react-router'
 
 const Login = () => {
 
-    const [ userInput, setUserInput ] = useState("")
+    const { user, loading, handleLogin } = useAuth()
+
+    const [ emailOrUsername, setEmailOrUsername ] = useState("")
     const [ password, setPassword ] = useState("")
-    const [loading, setLoading] = useState(false)
 
     const navigate = useNavigate()
 
     async function handleSubmit(e) {
         e.preventDefault()
-        setLoading(true)
 
-        try{
-            const res = await axios.post("http://localhost:3000/api/auth/login", {
-                userInput, password,
-            },
-            { withCredentials: true })
+        await handleLogin(emailOrUsername, password)
 
-            console.log(res.data)
-            navigate("/")
-        }
-        catch(err){
-            console.log(err.response?.data?.message)
-        }
-        finally{
-            setLoading(false)
-        }
+        navigate("/")
     }
 
     if(loading){
-        return <h1>Loading...</h1>
+        return (<main>
+            <h1>Loading...</h1>
+        </main>)
     }
 
     return (
@@ -42,7 +33,7 @@ const Login = () => {
                 <h1>Login</h1>
                 <form onSubmit={handleSubmit} >
                     <input
-                        onInput={(e) => { setUserInput(e.target.value) }}
+                        onInput={(e) => { setEmailOrUsername(e.target.value) }}
                         type="text"
                         name='username'
                         placeholder='Enter username or email' />
@@ -51,7 +42,7 @@ const Login = () => {
                         type="password"
                         name='password'
                         placeholder='Enter password' />
-                    <button type='submit'>Login</button>
+                    <button className='button primary-button'>Login</button>
                 </form>
                 <p>Don't have an account? <Link className='toggleAuthForm' to="/register">Register</Link></p>
             </div>
