@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import axios from 'axios'
 
 const Register = () => {
@@ -7,20 +7,33 @@ const Register = () => {
     const [ username, setUsername ] = useState("")
     const [ email, setEmail ] = useState("")
     const [ password, setPassword ] = useState("")
+    const [loading, setLoading] = useState(false)
+
+    const navigate = useNavigate()
 
     async function handleSubmit(e){
         e.preventDefault()
+        setLoading(true)
 
-        axios.post("http://localhost:3000/api/auth/register",{
-            username,
-            email,
-            password,
-        },{
-            withCredentials:true
-        })
-        .then(res => {
-            console.log(res.data)
-        })
+        try{
+            const res = await axios.post("http://localhost:3000/api/auth/register",{
+                username, email, password,
+            },
+            {
+                withCredentials:true
+            })
+            navigate("/")
+        } 
+        catch(err){
+            console.log(err.response?.data?.message);
+        }
+        finally{
+            setLoading(false)
+        }
+    }
+
+    if(loading){
+        return <h1>Loading...</h1>
     }
 
     return (
@@ -29,15 +42,15 @@ const Register = () => {
                 <h1>Register</h1>
                 <form onSubmit={handleSubmit} >
                     <input
-                        onInput={(e) => { setUsername(e.target.value) }}
-                        type="text"
-                        name='username'
-                        placeholder='Enter username' />
-                    <input
                         onInput={(e) => { setEmail(e.target.value) }}
                         type="text"
                         name='email'
                         placeholder='Enter email' />
+                    <input
+                        onInput={(e) => { setUsername(e.target.value) }}
+                        type="text"
+                        name='username'
+                        placeholder='Enter username' />
                     <input
                         onInput={(e) => { setPassword(e.target.value) }}
                         type="password"

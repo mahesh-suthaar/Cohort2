@@ -1,26 +1,40 @@
 import React, { useState } from 'react'
 import '../style/form.scss'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import axios from 'axios'
 
 const Login = () => {
 
     const [ userInput, setUserInput ] = useState("")
     const [ password, setPassword ] = useState("")
+    const [loading, setLoading] = useState(false)
 
+    const navigate = useNavigate()
 
-    function handleSubmit(e) {
+    async function handleSubmit(e) {
         e.preventDefault()
+        setLoading(true)
 
-        axios.post("http://localhost:3000/api/auth/login", {
-            userInput,
-            password,
-        }, { withCredentials: true })
-            .then(res => {
-                console.log(res.data)
-            })
+        try{
+            const res = await axios.post("http://localhost:3000/api/auth/login", {
+                userInput, password,
+            },
+            { withCredentials: true })
+
+            console.log(res.data)
+            navigate("/")
+        }
+        catch(err){
+            console.log(err.response?.data?.message)
+        }
+        finally{
+            setLoading(false)
+        }
     }
 
+    if(loading){
+        return <h1>Loading...</h1>
+    }
 
     return (
         <main>
