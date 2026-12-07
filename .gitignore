@@ -27,3 +27,5 @@ playground/
 03-backend/112-moodify/backend/node_modules
 03-backend/112-moodify/backend/.env
 03-backend/112-moodify/frontend/node_modules
+03-backend/118-express-validator/node_modules
+03-backend/118-express-validator/.env
