@@ -29,3 +29,4 @@ playground/
 03-backend/112-moodify/frontend/node_modules
 03-backend/118-express-validator/node_modules
 03-backend/118-express-validator/.env
+03-backend/119-socketio-and-genai/node_modules
